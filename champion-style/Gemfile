@@ -10,6 +10,7 @@ gem 'metainspector', '~> 5.11.2'
 gem 'openapi3_parser', '~> 0.9.2'
 gem 'parseconfig', '~> 1.1.2'
 gem 'puma'
+gem 'rack-timeout', '~> 0.7' # per-request time limit (application_controller.rb)
 gem 'rake', '~> 13.0'
 gem 'rdf-raptor'
 gem 'rdf-vocab'
@@ -42,6 +43,6 @@ gem 'ftr_ruby', '~> 0.1.12'
 
 gem 'triple_easy', '~> 0.1.0'
 
-gem 'fair_champion_harvester', '~> 0.1.19'
+gem 'fair_champion_harvester', '~> 0.1.20'
 
 gem 'http', '~> 6.0'

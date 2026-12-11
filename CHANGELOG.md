@@ -2,6 +2,25 @@
 
 
 
+## [0.2.23] - 2026-12-11
+
+### Fixed
+- **The test server could wedge until restarted**: a few requests that never
+  finish hold every request slot.
+  - **Per-request time limit, now actually active**: `rack-timeout` (0.7)
+    on `ApplicationController`, 180 s by default
+    (`RACK_TIMEOUT_SERVICE_TIMEOUT`); its per-request INFO logging is reduced
+    to warnings. The limit was written before, but inside
+    `if defined?(Rack::Timeout)` with the gem never installed, so it never ran.
+    New `champion-style/spec/request_timeout_spec.rb`; verified that a request
+    sleeping 5 s is cut off at the limit (1 s in the check).
+  - **`fair_champion_harvester` 0.1.20** (was 0.1.19): time limits on the two
+    external steps that had none — Kellogg's Distiller (`timeout`, 30 s,
+    `DISTILLER_TIMEOUT_SECONDS`) and the Apache Tika call (`curl --max-time`,
+    60 s, `TIKA_TIMEOUT_SECONDS`). Test results now report `Hvst-0.1.20`.
+
+Same fix as FAIR-Core-Tests 0.5.17, at the project lead's request.
+
 ## [0.2.22] - 2026-11-25
 
 ### Changed
